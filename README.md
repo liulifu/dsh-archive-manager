@@ -2,7 +2,38 @@
 
 归档管理插件：把 DSH Web GUI 里"归档的会话"拿回来。
 
+[![npm version](https://img.shields.io/npm/v/dsh-archive-restore)](https://www.npmjs.com/package/dsh-archive-restore)
+[![npm downloads](https://img.shields.io/npm/dt/dsh-archive-restore)](https://www.npmjs.com/package/dsh-archive-restore)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 > 原名 `dsh-archive-manager`（npm 已被占用），发布名改为 **`dsh-archive-restore`**。
+
+## 快速开始（npm 安装）
+
+```bash
+dsh plugin --profile web add dsh-archive-restore
+```
+
+然后**重启 dsh web 服务**（关闭 start-harness 窗口重新运行），刷新浏览器即可。
+
+### 使用入口
+
+设置页 → Agent 预设下方 →「归档管理」（归档箱图标）
+
+### 更新
+
+```bash
+dsh plugin --profile web update dsh-archive-restore
+```
+
+### 卸载
+
+```bash
+dsh plugin --profile web remove dsh-archive-restore
+```
+
+> 需要 `dsh`（npm 全局）与 `pnpm`。安装后由 `dsh plugin` 自动把插件
+> 加入 profile 的 bundles 层，无需手改配置。
 
 ## 功能
 
@@ -19,27 +50,44 @@
 
 重启由一个 detach 的 trampoline 进程驱动：等待旧进程退出 → 用 `process.argv[1]` 与剩余参数重建原命令行 → 在新控制台窗口启动 → 轮询端口后打开浏览器。日志写在 `%TEMP%\dsh-archive-manager-restart.log`。
 
-## 安装（npm 分发）
+## 可选：设置菜单归档箱图标补丁
+
+DSH 设置导航的图标是硬编码映射（`dsh-client-ui-settings-general`），未知菜单项会落到默认齿轮。
+为让「归档管理」显示**归档箱图标**，运行仓库内的补丁脚本（幂等，可重复执行）：
 
 ```bash
-dsh plugin --profile web add dsh-archive-restore
+node patch-nav-icon.cjs
+# 或指定 bundle 路径：
+node patch-nav-icon.cjs --file <path-to-dsh-client-ui-settings-general/lib/client.js>
 ```
 
-装完重启 Web GUI（`dsh web`）。详见 [docs/实施文档.md](docs/实施文档.md)。
+> 该补丁修改的是 `node_modules` 里的文件，DSH 升级后如被还原，重新运行一次即可。
+> 不运行也不影响功能，只是菜单显示默认齿轮图标。
 
-### 本机开发安装（link 方式）
+## 项目结构
 
-1. `cd ~/.dsh/profiles/web`，在 `package.json` 的 dependencies 加入
-   `"dsh-archive-restore": "link:D:/deepseekharness/gh-cli/repos/dsh-archive-restore"`，
-   并在 `dsh.profile.bundles` 加入 `"dsh-archive-restore"`。
-2. 在 profile 目录执行 `pnpm install`。
-3. 重启 Web GUI（`dsh web`）。
+```
+dsh-archive-restore/
+├── package.json          双半声明（client inject slots/sessions/workspaces）
+├── cordis.patch.yml      host 行注入 webServer/workspaceRegistry
+├── patch-nav-icon.cjs    设置图标补丁脚本
+├── test-spawn-forms.cjs  trampoline argv 形式测试
+└── lib/
+    ├── index.js          host 半：两条路由 + trampoline 重启驱动
+    └── client.js         browser 半：归档管理设置区块
+```
 
-## 附带修改
+## 本地开发
 
-设置导航的图标是硬编码映射（`dsh-client-ui-settings-general`），未知菜单项会落到默认齿轮。为让「归档管理」显示归档箱图标，需在
-`node_modules/@deepseek-ai/dsh-client-ui-settings-general/lib/client.js` 的 `navIcon()` 中加入
-`archive-manager` 分支（本插件 README 同目录下的 `patch-nav-icon.cjs` 可一键打补丁）。
+```bash
+# 1. cd 到 web profile，在 package.json 的 dependencies 加入
+#    "dsh-archive-restore": "link:D:/deepseekharness/gh-cli/repos/dsh-archive-restore"
+#    并在 dsh.profile.bundles 加入 "dsh-archive-restore"
+# 2. 在 profile 目录执行 pnpm install
+# 3. 重启 Web GUI（dsh web）
+```
+
+详细设计与实现见 [docs/实施文档.md](docs/实施文档.md)。
 
 ## License
 
