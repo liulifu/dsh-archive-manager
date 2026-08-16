@@ -1,6 +1,8 @@
-# dsh-archive-manager
+# dsh-archive-restore
 
 归档管理插件：把 DSH Web GUI 里"归档的会话"拿回来。
+
+> 原名 `dsh-archive-manager`（npm 已被占用），发布名改为 **`dsh-archive-restore`**。
 
 ## 功能
 
@@ -17,11 +19,19 @@
 
 重启由一个 detach 的 trampoline 进程驱动：等待旧进程退出 → 用 `process.argv[1]` 与剩余参数重建原命令行 → 在新控制台窗口启动 → 轮询端口后打开浏览器。日志写在 `%TEMP%\dsh-archive-manager-restart.log`。
 
-## 安装
+## 安装（npm 分发）
+
+```bash
+dsh plugin --profile web add dsh-archive-restore
+```
+
+装完重启 Web GUI（`dsh web`）。详见 [docs/实施文档.md](docs/实施文档.md)。
+
+### 本机开发安装（link 方式）
 
 1. `cd ~/.dsh/profiles/web`，在 `package.json` 的 dependencies 加入
-   `"dsh-archive-manager": "link:D:/deepseekharness/dsh-archive-manager"`，
-   并在 `dsh.profile.bundles` 加入 `"dsh-archive-manager"`。
+   `"dsh-archive-restore": "link:D:/deepseekharness/gh-cli/repos/dsh-archive-restore"`，
+   并在 `dsh.profile.bundles` 加入 `"dsh-archive-restore"`。
 2. 在 profile 目录执行 `pnpm install`。
 3. 重启 Web GUI（`dsh web`）。
 
@@ -30,3 +40,7 @@
 设置导航的图标是硬编码映射（`dsh-client-ui-settings-general`），未知菜单项会落到默认齿轮。为让「归档管理」显示归档箱图标，需在
 `node_modules/@deepseek-ai/dsh-client-ui-settings-general/lib/client.js` 的 `navIcon()` 中加入
 `archive-manager` 分支（本插件 README 同目录下的 `patch-nav-icon.cjs` 可一键打补丁）。
+
+## License
+
+MIT

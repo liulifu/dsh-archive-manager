@@ -1,9 +1,9 @@
-# dsh-archive-manager bundle patch: inserts the archive-manager row.
+# dsh-archive-restore bundle patch: inserts the archive-manager row.
 # The row's host half (exports["."]) registers the restore/unarchive HTTP
 # routes under /__dsh-archive-manager; the client half (exports["./client"])
 # is scanned by client-modules into the browser boot graph and adds the
 # 归档管理 settings section.
 - insert:
     - id: archive-manager
-      name: dsh-archive-manager
+      name: dsh-archive-restore
       inject: [webServer, workspaceRegistry]

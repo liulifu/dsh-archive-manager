@@ -1,6 +1,6 @@
 {
-  "name": "dsh-archive-manager",
-  "description": "归档管理：在设置页列出已归档会话（显示标题、支持多选），一键恢复并自动重启 Web GUI。",
+  "name": "dsh-archive-restore",
+  "description": "归档管理：在设置页列出已归档会话（显示标题、支持多选），一键恢复并自动重启 Web GUI。Restore archived DSH sessions from the settings page with title list, multi-select and auto-restart.",
   "version": "0.1.0",
   "type": "module",
   "main": "lib/index.js",
@@ -14,6 +14,20 @@
     "cordis.patch.yml"
   ],
   "license": "MIT",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "archive",
+    "session",
+    "restore"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liulifu/dsh-archive-restore.git"
+  },
+  "homepage": "https://github.com/liulifu/dsh-archive-restore",
+  "author": "liulifu (https://github.com/liulifu)",
   "dsh": {
     "client": {
       "platform": "web",
