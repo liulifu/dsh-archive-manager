@@ -81,7 +81,7 @@ dsh-archive-restore/
 
 ```bash
 # 1. cd 到 web profile，在 package.json 的 dependencies 加入
-#    "dsh-archive-restore": "link:D:/deepseekharness/gh-cli/repos/dsh-archive-restore"
+#    "dsh-archive-restore": "link:<本机仓库路径>"
 #    并在 dsh.profile.bundles 加入 "dsh-archive-restore"
 # 2. 在 profile 目录执行 pnpm install
 # 3. 重启 Web GUI（dsh web）

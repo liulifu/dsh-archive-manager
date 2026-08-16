@@ -4,8 +4,17 @@ const { spawn } = require("node:child_process");
 const http = require("node:http");
 
 const nodeBin = process.execPath;
-const binJs = "C:\\Users\\initl\\AppData\\Roaming\\npm\\node_modules\\@deepseek-ai\\dsh\\lib\\bin.js";
-const cwd = "D:\\deepseekharness";
+// Resolve the dsh CLI entry portably: prefer the DSH_BIN env var (set by the
+// caller when testing), otherwise fall back to `npm root -g` + the dsh package.
+const binJs = process.env.DSH_BIN
+  || (() => {
+    const { execFileSync } = require("node:child_process");
+    try {
+      const root = execFileSync("npm", ["root", "-g"], { encoding: "utf8", windowsHide: true }).trim();
+      return require("node:path").join(root, "@deepseek-ai", "dsh", "lib", "bin.js");
+    } catch { return "dsh"; }
+  })();
+const cwd = process.env.DSH_TEST_CWD || process.cwd();
 const quoted = (s) => "\"" + s + "\"";
 
 function probe(port, cb) {
